@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Elino Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+IMPORTANT NOTICE REGARDING BUNDLED EXTERNAL NETWORKING CORES:
+
+The Elino desktop application itself is licensed under the MIT License above,
+except where distributed alongside or bundled with copyleft external binaries:
+
+1. Xray-core (https://github.com/XTLS/Xray-core) is licensed under the
+   Mozilla Public License 2.0 (MPL-2.0). Source code is available at
+   https://github.com/XTLS/Xray-core.
+
+2. sing-box (https://github.com/SagerNet/sing-box) is licensed under the
+   GNU General Public License v3.0 or later (GPL-3.0-or-later) with additional
+   notices. When sing-box is distributed alongside Elino in installer or
+   portable packages, complete corresponding source code and GPL-3.0 license
+   terms apply to the bundled sing-box binary and any combined distribution
+   subject to GPL-3.0. See THIRD-PARTY-NOTICES.md and docs/LICENSING.md for
+   exact upstream tags, commit references, and source distribution details.

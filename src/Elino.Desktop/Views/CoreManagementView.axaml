@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:models="clr-namespace:Elino.Domain.Models;assembly=Elino.Domain"
+             x:Class="Elino.Desktop.Views.CoreManagementView"
+             x:DataType="vm:CoreManagementViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Classes="section-title" Text="{Binding Loc[Cores.Title]}"/>
+          <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource ElinoAccentBrush}"/>
+        </StackPanel>
+        <Button Grid.Column="1" Classes="elino-ghost" Content="Refresh Status" Command="{Binding LoadCommand}"/>
+      </Grid>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="10">
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+            <TextBox Grid.Column="0" Text="{Binding TargetVersionInput}" PlaceholderText="Optional pinned tag (e.g. v26.11.9 or v1.14.7; empty = latest)"/>
+            <Button Grid.Column="1" Classes="elino-primary" Margin="8,0,0,0" Content="Install / Update Xray" Command="{Binding InstallOrUpdateXrayCommand}"/>
+            <Button Grid.Column="2" Classes="elino-secondary" Margin="8,0,0,0" Content="Install / Update sing-box" Command="{Binding InstallOrUpdateSingBoxCommand}"/>
+            <Button Grid.Column="3" Classes="elino-ghost" Margin="8,0,0,0" Content="Rollback Xray" Command="{Binding RollbackXrayCommand}"/>
+            <Button Grid.Column="4" Classes="elino-ghost" Margin="8,0,0,0" Content="Rollback sing-box" Command="{Binding RollbackSingBoxCommand}"/>
+          </Grid>
+          <ProgressBar Value="{Binding DownloadProgress}" Maximum="100" Height="6" IsVisible="{Binding IsBusy}" Foreground="{DynamicResource ElinoAccentBrush}"/>
+        </StackPanel>
+      </Border>
+
+      <ItemsControl ItemsSource="{Binding Cores}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:CoreVersionInfo">
+            <Border Classes="elino-card" Margin="0,0,0,10">
+              <StackPanel Spacing="4">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
+                  <TextBlock Grid.Column="1" Text="{Binding LicenseName}" Foreground="{DynamicResource ElinoSecondaryAccentBrush}" FontWeight="SemiBold"/>
+                </Grid>
+                <TextBlock Text="{Binding InstalledVersion, StringFormat='Version: {0}'}"/>
+                <TextBlock Text="{Binding ExecutablePath, StringFormat='Binary: {0}'}" FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                <TextBlock Text="{Binding Sha256, StringFormat='SHA-256: {0}'}" FontFamily="Consolas" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                <TextBlock Text="{Binding ChecksumVerified, StringFormat='Integrity Verified: {0}'}" Foreground="{Binding ChecksumVerified, Converter={StaticResource BoolStatusBrush}}" FontWeight="SemiBold"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Protocol &amp; Feature Compatibility Matrix" FontWeight="SemiBold"/>
+          <ItemsControl ItemsSource="{Binding CompatibilityMatrixRows}"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,35 @@
+name: Elino Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  package-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 10 LTS
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install Inno Setup 6
+        run: choco install innosetup -y
+      - name: Build, Test & Package
+        env:
+          ELINO_SIGN_PFX: ${{ secrets.ELINO_SIGN_PFX }}
+          ELINO_SIGN_PASSWORD: ${{ secrets.ELINO_SIGN_PASSWORD }}
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          powershell -ExecutionPolicy Bypass -File scripts/build.ps1 -Configuration Release
+          powershell -ExecutionPolicy Bypass -File scripts/package.ps1 -Rid win-x64 -Version $tag -FetchCores
+      - name: Upload Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: elino-win-x64
+          path: |
+            artifacts/Elino.exe
+            artifacts/Elino-Setup.exe
+            artifacts/Elino-Portable.zip
+            artifacts/SHA256SUMS.txt

@@ -1,0 +1,162 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:ctrl="clr-namespace:Elino.Desktop.Controls"
+             xmlns:domain="clr-namespace:Elino.Domain.Entities;assembly=Elino.Domain"
+             x:Class="Elino.Desktop.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="16">
+
+      <!-- Top Header -->
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Classes="section-title" Text="{Binding Loc[Nav.Dashboard]}"/>
+          <TextBlock Classes="card-label" Text="{Binding Loc[App.Tagline]}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Border Classes="elino-panel" Padding="10,6" IsVisible="{Binding KillSwitchActive}">
+            <TextBlock Text="🛡 Kill Switch Active" FontSize="12" Foreground="{DynamicResource ElinoWarningBrush}" FontWeight="SemiBold"/>
+          </Border>
+          <Button Classes="elino-secondary" Content="{Binding Loc[Action.SmartSelect]}" Command="{Binding SmartConnectCommand}"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- Hero Connection Card (Pingle-inspired sleek card + glowing toggle button) -->
+      <Border Classes="elino-card" IsVisible="{Binding ShowHeroWidget}">
+        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+          <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+            <TextBlock Classes="card-label" Text="{Binding Loc[Dash.SelectedServer]}"/>
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <Ellipse Width="12" Height="12" Fill="{Binding State, Converter={StaticResource ConnStateBrush}}"/>
+              <TextBlock Text="{Binding ServerTitle}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource ElinoAccentBrush}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,4,0,0">
+              <TextBlock Text="{Binding ServerCountry}" FontSize="13" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+              <TextBlock Text="•" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+              <TextBlock Text="{Binding ServerProtocol}" FontSize="13" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+              <TextBlock Text="•" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+              <TextBlock Text="{Binding LatencyText}" FontSize="13" FontWeight="SemiBold" Foreground="{Binding LatencyColor, Converter={StaticResource HexToBrush}}"/>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Animated Connect/Disconnect Hero Button -->
+          <Button Grid.Row="0" Grid.Column="1"
+                  Command="{Binding ToggleConnectionCommand}"
+                  Width="178" Height="64"
+                  CornerRadius="32"
+                  Background="{Binding State, Converter={StaticResource ConnStateBrush}}"
+                  Foreground="#080D19"
+                  Cursor="Hand"
+                  VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock Text="⏻" FontSize="20" FontWeight="Bold"/>
+              <TextBlock Text="{Binding StatusLabel}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- Telemetry Readout Grid -->
+          <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                ColumnDefinitions="*,*,*,*" Margin="0,18,0,0"
+                IsVisible="{Binding ShowTelemetryWidget}">
+            <StackPanel Grid.Column="0" Spacing="2">
+              <TextBlock Classes="card-label" Text="{Binding Loc[Dash.Download]}"/>
+              <TextBlock Classes="metric-value" Text="{Binding DownloadSpeedText}" Foreground="{DynamicResource ElinoAccentBrush}"/>
+              <TextBlock Text="{Binding TotalDownloadText, StringFormat='Total: {0}'}" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="2">
+              <TextBlock Classes="card-label" Text="{Binding Loc[Dash.Upload]}"/>
+              <TextBlock Classes="metric-value" Text="{Binding UploadSpeedText}" Foreground="{DynamicResource ElinoSecondaryAccentBrush}"/>
+              <TextBlock Text="{Binding TotalUploadText, StringFormat='Total: {0}'}" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="2">
+              <TextBlock Classes="card-label" Text="{Binding Loc[Dash.Duration]}"/>
+              <TextBlock Classes="metric-value" Text="{Binding DurationText}"/>
+              <TextBlock Text="{Binding ActiveConnectionCount, StringFormat='Connections: {0}'}" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="3" Spacing="2">
+              <TextBlock Classes="card-label" Text="{Binding Loc[Dash.Core]}"/>
+              <TextBlock Classes="metric-value" Text="{Binding ActiveCoreText}"/>
+              <TextBlock Text="{Binding StatusDetail}" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <!-- Live Dual-Area Traffic Chart (Sniffnet-inspired visualization) -->
+      <Border Classes="elino-card" IsVisible="{Binding ShowChartWidget}">
+        <Grid RowDefinitions="Auto,190">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+            <TextBlock Text="{Binding Loc[Dash.LiveTraffic]}" FontSize="15" FontWeight="SemiBold"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Ellipse Width="8" Height="8" Fill="{DynamicResource ElinoAccentBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Loc[Dash.Download]}" FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Ellipse Width="8" Height="8" Fill="{DynamicResource ElinoSecondaryAccentBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Loc[Dash.Upload]}" FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+          <ctrl:TrafficChartControl Grid.Row="1"
+                                    Points="{Binding ChartPoints}"
+                                    ChartStyle="{Binding ChartStyle}"
+                                    DownloadBrush="{DynamicResource ElinoAccentBrush}"
+                                    UploadBrush="{DynamicResource ElinoSecondaryAccentBrush}"
+                                    GridBrush="{DynamicResource ElinoBorderBrush}"
+                                    LabelBrush="{DynamicResource ElinoTextSecondaryBrush}"/>
+        </Grid>
+      </Border>
+
+      <!-- Bottom Quick Controls Row -->
+      <Grid ColumnDefinitions="*,*">
+        <!-- Quick Server & Mode Card -->
+        <Border Grid.Column="0" Classes="elino-card" Margin="0,0,8,0" IsVisible="{Binding ShowServerQuickWidget}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{Binding Loc[Dash.SelectedServer]}" FontWeight="SemiBold" FontSize="14.5"/>
+            <ComboBox ItemsSource="{Binding QuickServers}" SelectedItem="{Binding SelectedServer}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="domain:ServerProfile">
+                  <TextBlock Text="{Binding Name}"/>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="{Binding Loc[Dash.Mode]}"/>
+                <ComboBox ItemsSource="{Binding ConnectionModes}" SelectedItem="{Binding SelectedMode}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="{Binding Loc[Dash.Routing]}"/>
+                <ComboBox ItemsSource="{Binding RoutingModes}" SelectedItem="{Binding SelectedRoutingMode}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Classes="elino-ghost" Content="Apply Mode" Command="{Binding ApplyModeCommand}" CommandParameter="{Binding SelectedMode}"/>
+              <Button Classes="elino-ghost" Content="Apply Routing" Command="{Binding ApplyRoutingModeCommand}" CommandParameter="{Binding SelectedRoutingMode}"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Core & Optional Public IP Card -->
+        <Border Grid.Column="1" Classes="elino-card" Margin="8,0,0,0" IsVisible="{Binding ShowCoreIpWidget}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{Binding Loc[Dash.PublicIp]}" FontWeight="SemiBold" FontSize="14.5"/>
+            <TextBlock Text="{Binding PublicIpText}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource ElinoAccentBrush}"/>
+            <TextBlock Text="Public IP lookup runs only when explicitly triggered by you."
+                       FontSize="12"
+                       Foreground="{DynamicResource ElinoTextSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+            <Button Classes="elino-primary"
+                    Content="{Binding Loc[Action.CheckPublicIp]}"
+                    Command="{Binding CheckPublicIpCommand}"
+                    HorizontalAlignment="Left"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

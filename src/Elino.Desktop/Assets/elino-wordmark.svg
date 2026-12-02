@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <defs>
+    <linearGradient id="wgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101827"/>
+      <stop offset="100%" stop-color="#080D19"/>
+    </linearGradient>
+    <linearGradient id="wgAccent" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#00E5B0"/>
+      <stop offset="60%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="128" height="128" rx="32" fill="url(#wgBg)" stroke="#1E293B" stroke-width="3"/>
+  <path d="M50 56 C50 46 58 40 68 40 L104 40 C110 40 114 44 114 50 C114 56 110 60 104 60 L70 60 C66 60 64 62 64 66 L64 71 L94 71 C100 71 104 75 104 80 C104 85 100 89 94 89 L64 89 L64 94 C64 98 66 100 70 100 L104 100 C110 100 114 104 114 110 C114 116 110 120 104 120 L68 120 C58 120 50 114 50 104 Z"
+        fill="url(#wgAccent)"/>
+  <circle cx="111" cy="80" r="6" fill="#00E5B0"/>
+  <text x="174" y="88" font-family="Inter, Segoe UI, sans-serif" font-size="56" font-weight="800" letter-spacing="6" fill="#F8FAFC">ELINO</text>
+  <text x="176" y="122" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="500" letter-spacing="2.5" fill="#94A3B8">CONNECT BEYOND LIMITS.</text>
+</svg>

@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:models="clr-namespace:Elino.Domain.Models;assembly=Elino.Domain"
+             x:Class="Elino.Desktop.Views.LogsView"
+             x:DataType="vm:LogsViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <TextBlock Classes="section-title" Text="{Binding Loc[Logs.Title]}"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+        <ToggleButton IsChecked="{Binding PauseStream}" Content="Pause"/>
+        <Button Classes="elino-ghost" Content="{Binding Loc[Action.Export]}" Click="OnExportLogsClick"/>
+        <Button Classes="elino-danger" Content="Clear" Command="{Binding ClearCommand}"/>
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="140,*" Margin="0,0,0,10">
+      <ComboBox Grid.Column="0" ItemsSource="{Binding Levels}" SelectedItem="{Binding LevelFilter}" Margin="0,0,8,0"/>
+      <TextBox Grid.Column="1" Text="{Binding SearchQuery}" PlaceholderText="Filter logs (credentials &amp; keys are automatically redacted)..."/>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="elino-card" Padding="8">
+      <ListBox ItemsSource="{Binding VisibleLogs}" Background="Transparent">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="models:LogEntry">
+            <Grid ColumnDefinitions="145,55,105,*">
+              <TextBlock Grid.Column="0" Text="{Binding TimestampUtc, StringFormat='{}{0:HH:mm:ss.fff}'}" FontFamily="Consolas" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+              <TextBlock Grid.Column="1" Text="{Binding Level}" FontFamily="Consolas" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource ElinoAccentBrush}"/>
+              <TextBlock Grid.Column="2" Text="{Binding Source}" FontFamily="Consolas" FontSize="11.5" Foreground="{DynamicResource ElinoSecondaryAccentBrush}"/>
+              <TextBlock Grid.Column="3" Text="{Binding Message}" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+  </Grid>
+</UserControl>

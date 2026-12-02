@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101827"/>
+      <stop offset="100%" stop-color="#080D19"/>
+    </linearGradient>
+    <linearGradient id="elinoGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#00E5B0"/>
+      <stop offset="55%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="innerGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5B0" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer rounded squircle container -->
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="4"/>
+  <!-- Subtle ambient ring -->
+  <circle cx="128" cy="128" r="82" fill="url(#innerGlow)" stroke="url(#elinoGrad)" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Original Elino Kinetic Nexus Bridge Mark (stylized 'E' + borderless tunnel arch) -->
+  <path d="M74 86 C74 68 88 56 106 56 L170 56 C181 56 188 63 188 73 C188 83 181 90 170 90 L110 90 C102 90 98 94 98 102 L98 112 L152 112 C162 112 169 119 169 128 C169 137 162 144 152 144 L98 144 L98 154 C98 162 102 166 110 166 L170 166 C181 166 188 173 188 183 C188 193 181 200 170 200 L106 200 C88 200 74 188 74 170 Z"
+        fill="url(#elinoGrad)"/>
+  <!-- Quantum node spark on right tip -->
+  <circle cx="182" cy="128" r="11" fill="#00E5B0"/>
+  <circle cx="182" cy="128" r="5" fill="#F8FAFC"/>
+</svg>

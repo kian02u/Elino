@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:domain="clr-namespace:Elino.Domain.Entities;assembly=Elino.Domain"
+             x:Name="SubsRoot"
+             x:Class="Elino.Desktop.Views.SubscriptionsView"
+             x:DataType="vm:SubscriptionsViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+      <StackPanel>
+        <TextBlock Classes="section-title" Text="{Binding Loc[Subs.Title]}"/>
+        <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource ElinoAccentBrush}"/>
+      </StackPanel>
+      <Button Grid.Column="1" Classes="elino-primary" Content="{Binding Loc[Action.RefreshAll]}" Command="{Binding RefreshAllCommand}"/>
+    </Grid>
+
+    <!-- Add / Edit Subscription Card -->
+    <Border Grid.Row="1" Classes="elino-card" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="1.2*,2*,Auto,Auto,Auto" RowDefinitions="Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" Classes="card-label" Text="{Binding Loc[Subs.Name]}"/>
+        <TextBlock Grid.Row="0" Grid.Column="1" Classes="card-label" Text="{Binding Loc[Subs.Url]}" Margin="8,0,0,0"/>
+        <TextBlock Grid.Row="0" Grid.Column="2" Classes="card-label" Text="{Binding Loc[Subs.IntervalMin]}" Margin="8,0,0,0"/>
+
+        <TextBox Grid.Row="1" Grid.Column="0" Text="{Binding InputName}" PlaceholderText="My Provider"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding InputUrl}" PlaceholderText="https://..." Margin="8,0,0,0"/>
+        <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding InputIntervalMinutes}" Minimum="15" Maximum="10080" Width="110" Margin="8,0,0,0"/>
+        <CheckBox Grid.Row="1" Grid.Column="3" IsChecked="{Binding InputAutoRefresh}" Content="{Binding Loc[Subs.AutoRefresh]}" Margin="10,0"/>
+        <Button Grid.Row="1" Grid.Column="4" Classes="elino-primary" Content="{Binding Loc[Action.Save]}" Command="{Binding SaveSubscriptionCommand}"/>
+      </Grid>
+    </Border>
+
+    <!-- Subscriptions List + Selected History -->
+    <Grid Grid.Row="2" ColumnDefinitions="1.6*,1*">
+      <Border Grid.Column="0" Classes="elino-card" Margin="0,0,8,0" Padding="8">
+        <ListBox ItemsSource="{Binding Subscriptions}" SelectedItem="{Binding SelectedSubscription}" Background="Transparent">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:SubscriptionItemViewModel">
+              <Border Classes="elino-panel" Margin="0,0,0,8">
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding Name}" FontSize="15.5" FontWeight="Bold"/>
+                    <TextBlock Grid.Column="1" Text="{Binding ServerCount, StringFormat='{}{0} servers'}" Foreground="{DynamicResource ElinoAccentBrush}" FontWeight="SemiBold"/>
+                  </Grid>
+                  <TextBlock Text="{Binding QuotaText}" FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                  <ProgressBar Value="{Binding QuotaPercent}" Maximum="100" Height="5" Foreground="{DynamicResource ElinoAccentBrush}"/>
+                  <Grid ColumnDefinitions="*,*,*">
+                    <TextBlock Grid.Column="0" Text="{Binding LastUpdatedText, StringFormat='Last: {0}'}" FontSize="11" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding NextUpdateText, StringFormat='Next: {0}'}" FontSize="11" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                    <TextBlock Grid.Column="2" Text="{Binding ExpireText, StringFormat='Exp: {0}'}" FontSize="11" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                  </Grid>
+                  <TextBlock Text="{Binding LastStatus}" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                  <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                    <Button Classes="elino-primary" Padding="10,4" Content="Refresh"
+                            Command="{Binding #SubsRoot.((vm:SubscriptionsViewModel)DataContext).RefreshOneCommand}"
+                            CommandParameter="{Binding}"/>
+                    <Button Classes="elino-ghost" Padding="10,4" Content="Edit"
+                            Command="{Binding #SubsRoot.((vm:SubscriptionsViewModel)DataContext).BeginEditCommand}"
+                            CommandParameter="{Binding}"/>
+                    <Button Classes="elino-danger" Padding="10,4" Content="Delete"
+                            Command="{Binding #SubsRoot.((vm:SubscriptionsViewModel)DataContext).DeleteSubscriptionCommand}"
+                            CommandParameter="{Binding}"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+
+      <Border Grid.Column="1" Classes="elino-card" Margin="8,0,0,0">
+        <Grid RowDefinitions="Auto,*">
+          <TextBlock Text="Update History" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
+          <ListBox Grid.Row="1" ItemsSource="{Binding SelectedHistory}" Background="Transparent">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="domain:SubscriptionUpdateRecord">
+                <Border Classes="elino-panel" Margin="0,0,0,6" Padding="8">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding TimestampUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss} UTC'}" FontSize="11" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+                    <TextBlock Text="{Binding Summary}" FontSize="12.5" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding ErrorMessage}" FontSize="11.5" Foreground="{DynamicResource ElinoErrorBrush}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

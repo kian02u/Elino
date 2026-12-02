@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:domain="clr-namespace:Elino.Domain.Entities;assembly=Elino.Domain"
+             x:Name="RoutingRoot"
+             x:Class="Elino.Desktop.Views.RoutingView"
+             x:DataType="vm:RoutingViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <StackPanel>
+        <TextBlock Classes="section-title" Text="{Binding Loc[Routing.Title]}"/>
+        <TextBlock Text="{Binding CompatibilityNotice}" FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+        <Button Classes="elino-ghost" Content="New Rule" Command="{Binding NewRuleCommand}"/>
+        <Button Classes="elino-ghost" Content="{Binding Loc[Action.Import]}" Click="OnImportRulesClick"/>
+        <Button Classes="elino-ghost" Content="{Binding Loc[Action.Export]}" Click="OnExportRulesClick"/>
+        <Button Classes="elino-primary" Content="{Binding Loc[Action.Save]}" Command="{Binding SaveAllCommand}"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Conflict Warnings -->
+    <Border Grid.Row="1" Classes="elino-panel" BorderBrush="{DynamicResource ElinoWarningBrush}" IsVisible="{Binding ConflictMessages.Count}" Margin="0,0,0,10">
+      <StackPanel Spacing="4">
+        <TextBlock Text="{Binding Loc[Routing.Conflicts]}" FontWeight="Bold" Foreground="{DynamicResource ElinoWarningBrush}"/>
+        <ItemsControl ItemsSource="{Binding ConflictMessages}"/>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="1.1*,1*">
+      <!-- Ordered Rules List -->
+      <Border Grid.Column="0" Classes="elino-card" Margin="0,0,8,0">
+        <ListBox ItemsSource="{Binding Rules}" SelectedItem="{Binding SelectedRule}" Background="Transparent">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="domain:RoutingRule">
+              <Border Classes="elino-panel" Margin="0,0,0,6" Padding="10">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <CheckBox Grid.Column="0" IsChecked="{Binding Enabled}" Margin="0,0,8,0"/>
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Action, StringFormat='Action: {0}'}" FontSize="11.5" Foreground="{DynamicResource ElinoAccentBrush}"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
+                    <Button Classes="elino-ghost" Padding="6,2" Content="↑"
+                            Command="{Binding #RoutingRoot.((vm:RoutingViewModel)DataContext).MoveUpCommand}" CommandParameter="{Binding}"/>
+                    <Button Classes="elino-ghost" Padding="6,2" Content="↓"
+                            Command="{Binding #RoutingRoot.((vm:RoutingViewModel)DataContext).MoveDownCommand}" CommandParameter="{Binding}"/>
+                    <Button Classes="elino-danger" Padding="6,2" Content="✕"
+                            Command="{Binding #RoutingRoot.((vm:RoutingViewModel)DataContext).DeleteRuleCommand}" CommandParameter="{Binding}"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+
+      <!-- Rule Editor -->
+      <Border Grid.Column="1" Classes="elino-card" Margin="8,0,0,0">
+        <ScrollViewer>
+          <StackPanel Spacing="10">
+            <TextBlock Text="Rule Definition" FontSize="15.5" FontWeight="Bold"/>
+            <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource ElinoAccentBrush}"/>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Rule Name"/>
+                <TextBox Text="{Binding RuleName}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Action"/>
+                <ComboBox ItemsSource="{Binding Actions}" SelectedItem="{Binding RuleAction}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="card-label" Text="Exact Domains (comma-separated)"/>
+              <TextBox Text="{Binding DomainsCsv}" PlaceholderText="example.com, api.service.org"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="card-label" Text="Domain Suffixes"/>
+              <TextBox Text="{Binding SuffixesCsv}" PlaceholderText=".ir, .cn, .local"/>
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="card-label" Text="IPs &amp; IPv4/IPv6 CIDR Ranges"/>
+              <TextBox Text="{Binding CidrsCsv}" PlaceholderText="192.168.0.0/16, 10.0.0.0/8, fd00::/8"/>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Destination Ports"/>
+                <TextBox Text="{Binding PortsCsv}" PlaceholderText="80, 443, 53"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Protocols"/>
+                <TextBox Text="{Binding ProtocolsCsv}" PlaceholderText="bittorrent, quic"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="card-label" Text="Application Processes (Split Tunneling)"/>
+              <TextBox Text="{Binding ProcessesCsv}" PlaceholderText="chrome.exe, steam.exe, code.exe"/>
+              <Grid ColumnDefinitions="*,Auto">
+                <ComboBox x:Name="RunningProcCombo" Grid.Column="0" ItemsSource="{Binding RunningProcesses}" PlaceholderText="Pick running Windows process..." HorizontalAlignment="Stretch"/>
+                <Button Grid.Column="1" Classes="elino-ghost" Margin="6,0,0,0" Content="+ Add"
+                        Command="{Binding AppendProcessNameCommand}"
+                        CommandParameter="{Binding #RunningProcCombo.SelectedItem}"/>
+              </Grid>
+            </StackPanel>
+            <Button Classes="elino-primary" Content="Save Rule" Command="{Binding AddOrUpdateRuleCommand}" HorizontalAlignment="Right"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

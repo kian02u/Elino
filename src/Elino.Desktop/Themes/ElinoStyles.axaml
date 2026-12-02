@@ -1,0 +1,100 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Style Selector="Border.elino-card">
+    <Setter Property="Background" Value="{DynamicResource ElinoCardBgBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ElinoBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElinoCardCornerRadius}"/>
+    <Setter Property="Padding" Value="{DynamicResource ElinoCardPadding}"/>
+  </Style>
+
+  <Style Selector="Border.elino-panel">
+    <Setter Property="Background" Value="{DynamicResource ElinoSecondaryBgBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ElinoBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="{DynamicResource ElinoCardCornerRadius}"/>
+    <Setter Property="Padding" Value="14"/>
+  </Style>
+
+  <Style Selector="Button.elino-primary">
+    <Setter Property="Background" Value="{DynamicResource ElinoAccentBrush}"/>
+    <Setter Property="Foreground" Value="#080D19"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="Padding" Value="16,9"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="Button.elino-primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Opacity" Value="0.88"/>
+  </Style>
+
+  <Style Selector="Button.elino-secondary">
+    <Setter Property="Background" Value="{DynamicResource ElinoSecondaryAccentBrush}"/>
+    <Setter Property="Foreground" Value="#F8FAFC"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="Padding" Value="14,8"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <Style Selector="Button.elino-ghost">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ElinoBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElinoTextPrimaryBrush}"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="Button.elino-ghost:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#20FFFFFF"/>
+  </Style>
+
+  <Style Selector="Button.elino-danger">
+    <Setter Property="Background" Value="#2AEF4444"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource ElinoErrorBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElinoErrorBrush}"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+
+  <Style Selector="Button.nav-btn">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElinoTextSecondaryBrush}"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="Padding" Value="12,9"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="Button.nav-btn:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#16FFFFFF"/>
+  </Style>
+  <Style Selector="Button.nav-btn.active">
+    <Setter Property="Background" Value="#2200E5B0"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElinoAccentBrush}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+
+  <Style Selector="TextBlock.section-title">
+    <Setter Property="FontSize" Value="20"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElinoTextPrimaryBrush}"/>
+  </Style>
+
+  <Style Selector="TextBlock.card-label">
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElinoTextSecondaryBrush}"/>
+  </Style>
+
+  <Style Selector="TextBlock.metric-value">
+    <Setter Property="FontSize" Value="18"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{DynamicResource ElinoTextPrimaryBrush}"/>
+  </Style>
+
+</Styles>

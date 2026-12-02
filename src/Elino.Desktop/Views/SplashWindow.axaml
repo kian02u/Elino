@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Elino.Desktop.Views.SplashWindow"
+        Width="420" Height="270"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        CanResize="False"
+        ShowInTaskbar="False">
+  <Border CornerRadius="20"
+          Background="#080D19"
+          BorderBrush="#23324D"
+          BorderThickness="1.5"
+          Padding="28">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="14">
+      <Svg Path="avares://Elino/Assets/elino-logo.svg" Width="76" Height="76" HorizontalAlignment="Center"/>
+      <TextBlock Text="ELINO"
+                 FontSize="26"
+                 FontWeight="Bold"
+                 LetterSpacing="6"
+                 Foreground="#F8FAFC"
+                 HorizontalAlignment="Center"/>
+      <TextBlock Text="Connect Beyond Limits."
+                 FontSize="12.5"
+                 Foreground="#94A3B8"
+                 HorizontalAlignment="Center"/>
+      <ProgressBar IsIndeterminate="True"
+                   Width="240"
+                   Height="4"
+                   Foreground="#00E5B0"
+                   Background="#172235"
+                   Margin="0,8,0,0"/>
+      <TextBlock x:Name="StatusTextBlock"
+                 Text="Initializing secure core..."
+                 FontSize="11.5"
+                 Foreground="#64748B"
+                 HorizontalAlignment="Center"/>
+    </StackPanel>
+  </Border>
+</Window>

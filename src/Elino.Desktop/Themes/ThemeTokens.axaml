@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+  <!-- Default Elino Midnight Palette (overridden dynamically by ThemeEngine) -->
+  <SolidColorBrush x:Key="ElinoMainBgBrush" Color="#080D19"/>
+  <SolidColorBrush x:Key="ElinoSecondaryBgBrush" Color="#101827"/>
+  <SolidColorBrush x:Key="ElinoCardBgBrush" Color="#172235"/>
+  <SolidColorBrush x:Key="ElinoBorderBrush" Color="#23324D"/>
+  <SolidColorBrush x:Key="ElinoAccentBrush" Color="#00E5B0"/>
+  <SolidColorBrush x:Key="ElinoSecondaryAccentBrush" Color="#6366F1"/>
+  <SolidColorBrush x:Key="ElinoTextPrimaryBrush" Color="#F8FAFC"/>
+  <SolidColorBrush x:Key="ElinoTextSecondaryBrush" Color="#94A3B8"/>
+  <SolidColorBrush x:Key="ElinoSuccessBrush" Color="#22C55E"/>
+  <SolidColorBrush x:Key="ElinoErrorBrush" Color="#EF4444"/>
+  <SolidColorBrush x:Key="ElinoWarningBrush" Color="#F59E0B"/>
+
+  <CornerRadius x:Key="ElinoCardCornerRadius">14</CornerRadius>
+  <Thickness x:Key="ElinoCardPadding">18</Thickness>
+  <sys:Double x:Key="ElinoBaseFontSize">13.5</sys:Double>
+
+</ResourceDictionary>

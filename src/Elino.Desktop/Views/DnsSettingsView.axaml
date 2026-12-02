@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:domain="clr-namespace:Elino.Domain.Entities;assembly=Elino.Domain"
+             x:Name="DnsRoot"
+             x:Class="Elino.Desktop.Views.DnsSettingsView"
+             x:DataType="vm:DnsSettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Classes="section-title" Text="{Binding Loc[Dns.Title]}"/>
+          <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource ElinoAccentBrush}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button Classes="elino-ghost" Content="DNS Leak Check" Command="{Binding RunDnsDiagnosticCommand}"/>
+          <Button Classes="elino-primary" Content="{Binding Loc[Action.Save]}" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+      </Grid>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="10">
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+              <TextBlock Classes="card-label" Text="DNS Mode"/>
+              <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" HorizontalAlignment="Stretch"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+              <TextBlock Classes="card-label" Text="DoH URL"/>
+              <TextBox Text="{Binding DohUrl}"/>
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,*,*">
+            <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+              <TextBlock Classes="card-label" Text="Primary DNS"/>
+              <TextBox Text="{Binding PrimaryDns}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="3,0" Spacing="4">
+              <TextBlock Classes="card-label" Text="Secondary DNS"/>
+              <TextBox Text="{Binding SecondaryDns}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Margin="6,0,0,0" Spacing="4">
+              <TextBlock Classes="card-label" Text="DoT Hostname"/>
+              <TextBox Text="{Binding DotHost}"/>
+            </StackPanel>
+          </Grid>
+          <WrapPanel Orientation="Horizontal">
+            <CheckBox IsChecked="{Binding DnsLeakMitigation}" Content="DNS Leak Mitigation (TUN DNS Hijack)" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding BypassLocalNetworks}" Content="Bypass Local Network DNS" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding EnableIpv6Dns}" Content="Enable IPv6 DNS" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding FakeIpEnabled}" Content="Fake-IP Mode (sing-box)" Margin="0,4,16,4"/>
+          </WrapPanel>
+          <TextBox Text="{Binding FakeIpRangeV4}" PlaceholderText="Fake-IP IPv4 CIDR (198.18.0.0/15)" IsVisible="{Binding FakeIpEnabled}"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Custom DNS Routing Rules" FontWeight="SemiBold"/>
+          <Grid ColumnDefinitions="*,140,Auto">
+            <TextBox Grid.Column="0" Text="{Binding NewRulePattern}" PlaceholderText="Domain suffix (e.g. .internal, .ir)"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding RuleTargets}" SelectedItem="{Binding NewRuleTarget}" Margin="8,0"/>
+            <Button Grid.Column="2" Classes="elino-primary" Content="+ Add Rule" Command="{Binding AddDnsRuleCommand}"/>
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Rules}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="domain:DnsRuleEntry">
+                <Border Classes="elino-panel" Margin="0,4,0,0" Padding="8">
+                  <Grid ColumnDefinitions="*,Auto,Auto">
+                    <TextBlock Text="{Binding MatchPattern}" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="{Binding TargetServerTag}" Foreground="{DynamicResource ElinoAccentBrush}" Margin="12,0" VerticalAlignment="Center"/>
+                    <Button Grid.Column="2" Classes="elino-danger" Padding="6,2" Content="✕"
+                            Command="{Binding #DnsRoot.((vm:DnsSettingsViewModel)DataContext).RemoveDnsRuleCommand}" CommandParameter="{Binding}"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

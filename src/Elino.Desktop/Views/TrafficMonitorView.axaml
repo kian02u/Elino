@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:ctrl="clr-namespace:Elino.Desktop.Controls"
+             x:Class="Elino.Desktop.Views.TrafficMonitorView"
+             x:DataType="vm:TrafficMonitorViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,240,*">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+      <TextBlock Classes="section-title" Text="{Binding Loc[Traffic.Title]}"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <ComboBox ItemsSource="{Binding Timeframes}" SelectedItem="{Binding SelectedTimeframe}" Width="120"/>
+        <CheckBox IsChecked="{Binding HistoryEnabled}" Content="Record History" Command="{Binding ToggleHistoryEnabledCommand}"/>
+        <Button Classes="elino-ghost" Content="Refresh" Command="{Binding RefreshChartAndTotalsCommand}"/>
+        <Button Classes="elino-danger" Content="Clear History" Command="{Binding ClearTrafficHistoryCommand}"/>
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*" Margin="0,0,0,12">
+      <Border Grid.Column="0" Classes="elino-card" Margin="0,0,6,0"><StackPanel><TextBlock Classes="card-label" Text="Live Down / Up"/><TextBlock Text="{Binding CurrentDownSpeed}" FontWeight="Bold" Foreground="{DynamicResource ElinoAccentBrush}"/><TextBlock Text="{Binding CurrentUpSpeed}" FontSize="12" Foreground="{DynamicResource ElinoSecondaryAccentBrush}"/></StackPanel></Border>
+      <Border Grid.Column="1" Classes="elino-card" Margin="4,0"><StackPanel><TextBlock Classes="card-label" Text="Daily"/><TextBlock Text="{Binding TodayTraffic}" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Border>
+      <Border Grid.Column="2" Classes="elino-card" Margin="4,0"><StackPanel><TextBlock Classes="card-label" Text="Weekly"/><TextBlock Text="{Binding WeeklyTraffic}" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Border>
+      <Border Grid.Column="3" Classes="elino-card" Margin="4,0"><StackPanel><TextBlock Classes="card-label" Text="Monthly"/><TextBlock Text="{Binding MonthlyTraffic}" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Border>
+      <Border Grid.Column="4" Classes="elino-card" Margin="6,0,0,0"><StackPanel><TextBlock Classes="card-label" Text="All Time"/><TextBlock Text="{Binding TotalTraffic}" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel></Border>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="elino-card" Margin="0,0,0,12">
+      <ctrl:TrafficChartControl Points="{Binding ChartPoints}"
+                                ChartStyle="SplitArea"
+                                DownloadBrush="{DynamicResource ElinoAccentBrush}"
+                                UploadBrush="{DynamicResource ElinoSecondaryAccentBrush}"
+                                GridBrush="{DynamicResource ElinoBorderBrush}"
+                                LabelBrush="{DynamicResource ElinoTextSecondaryBrush}"/>
+    </Border>
+
+    <Border Grid.Row="3" Classes="elino-card">
+      <Grid RowDefinitions="Auto,*">
+        <TextBlock Text="Per-Server Usage (Last 30 Days)" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding PerServerUsage}" AutoGenerateColumns="False" IsReadOnly="True">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Server" Binding="{Binding ServerName}" Width="2*"/>
+            <DataGridTextColumn Header="Download" Binding="{Binding DownloadText}" Width="*"/>
+            <DataGridTextColumn Header="Upload" Binding="{Binding UploadText}" Width="*"/>
+            <DataGridTextColumn Header="Total" Binding="{Binding TotalText}" Width="*"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

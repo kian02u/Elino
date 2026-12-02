@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             x:Class="Elino.Desktop.Views.GeneralSettingsView"
+             x:DataType="vm:GeneralSettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Classes="section-title" Text="{Binding Loc[General.Title]}"/>
+          <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource ElinoAccentBrush}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+          <Button Classes="elino-ghost" Content="Import Settings" Click="OnImportSettingsClick"/>
+          <Button Classes="elino-ghost" Content="Export Settings" Click="OnExportSettingsClick"/>
+          <Button Classes="elino-primary" Content="{Binding Loc[Action.Save]}" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+      </Grid>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Language, Startup &amp; Behavior" FontWeight="SemiBold"/>
+          <Grid ColumnDefinitions="*,*,*,*">
+            <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4"><TextBlock Classes="card-label" Text="Language (en / fa)"/><ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" HorizontalAlignment="Stretch"/></StackPanel>
+            <StackPanel Grid.Column="1" Margin="4,0" Spacing="4"><TextBlock Classes="card-label" Text="Default Mode"/><ComboBox ItemsSource="{Binding ConnectionModes}" SelectedItem="{Binding DefaultConnectionMode}" HorizontalAlignment="Stretch"/></StackPanel>
+            <StackPanel Grid.Column="2" Margin="4,0" Spacing="4"><TextBlock Classes="card-label" Text="Default Routing"/><ComboBox ItemsSource="{Binding RoutingModes}" SelectedItem="{Binding DefaultRoutingMode}" HorizontalAlignment="Stretch"/></StackPanel>
+            <StackPanel Grid.Column="3" Margin="6,0,0,0" Spacing="4"><TextBlock Classes="card-label" Text="Core Engine"/><ComboBox ItemsSource="{Binding Cores}" SelectedItem="{Binding PreferredCore}" HorizontalAlignment="Stretch"/></StackPanel>
+          </Grid>
+          <WrapPanel Orientation="Horizontal">
+            <CheckBox IsChecked="{Binding LaunchOnStartup}" Content="Launch on Windows Startup" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding StartMinimized}" Content="Start Minimized" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding MinimizeToTray}" Content="Minimize to System Tray" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding CloseToTray}" Content="Close to System Tray" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding AutoConnectOnStartup}" Content="Auto-Connect on Startup" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding ReconnectOnNetworkChange}" Content="Reconnect on Network Change" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding ReconnectAfterSleep}" Content="Reconnect After Sleep" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding RememberLastServer}" Content="Remember Last Server" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding PortableMode}" IsEnabled="False" Content="Portable Mode Active" Margin="0,4,16,4"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Local Ports, Latency &amp; Security" FontWeight="SemiBold"/>
+          <Grid ColumnDefinitions="*,*,*,*">
+            <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4"><TextBlock Classes="card-label" Text="SOCKS5 Port"/><NumericUpDown Value="{Binding SocksPort}" Minimum="1024" Maximum="65535"/></StackPanel>
+            <StackPanel Grid.Column="1" Margin="4,0" Spacing="4"><TextBlock Classes="card-label" Text="HTTP Port"/><NumericUpDown Value="{Binding HttpPort}" Minimum="1024" Maximum="65535"/></StackPanel>
+            <StackPanel Grid.Column="2" Margin="4,0" Spacing="4"><TextBlock Classes="card-label" Text="Core API Port"/><NumericUpDown Value="{Binding CoreApiPort}" Minimum="1024" Maximum="65535"/></StackPanel>
+            <StackPanel Grid.Column="3" Margin="6,0,0,0" Spacing="4"><TextBlock Classes="card-label" Text="Timeout (sec)"/><NumericUpDown Value="{Binding ConnectionTimeoutSeconds}" Minimum="2" Maximum="120"/></StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="2*,*,*">
+            <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4"><TextBlock Classes="card-label" Text="Latency Test Endpoint"/><TextBox Text="{Binding LatencyTestUrl}"/></StackPanel>
+            <StackPanel Grid.Column="1" Margin="4,0" Spacing="4"><TextBlock Classes="card-label" Text="Test Concurrency"/><NumericUpDown Value="{Binding LatencyConcurrency}" Minimum="1" Maximum="32"/></StackPanel>
+            <StackPanel Grid.Column="2" Margin="6,0,0,0" Spacing="4"><TextBlock Classes="card-label" Text="Toggle Hotkey"/><TextBox Text="{Binding Hotkey}"/></StackPanel>
+          </Grid>
+          <WrapPanel Orientation="Horizontal">
+            <CheckBox IsChecked="{Binding AllowLanConnections}" Content="Allow LAN Connections" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding AutoFailover}" Content="Automatic Failover on Repeated Failure" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding AutoReconnect}" Content="Automatic Reconnect (Exp Backoff)" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding FavoritesOnlySmartSelection}" Content="Favorites-Only Smart Selection" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding KillSwitchEnabled}" Content="Enable Firewall Kill Switch" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding Ipv6LeakMitigation}" Content="IPv6 Leak Mitigation" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding PublicIpCheckAuthorized}" Content="Authorize Optional Public IP Lookup" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding NotificationsEnabled}" Content="Desktop Notifications" Margin="0,4,16,4"/>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="elino-card" BorderBrush="{DynamicResource ElinoErrorBrush}">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <StackPanel>
+            <TextBlock Text="Factory Reset" FontWeight="Bold" Foreground="{DynamicResource ElinoErrorBrush}"/>
+            <TextBlock Text="Clears all servers, subscriptions, routing rules, themes, and preferences." FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+          </StackPanel>
+          <CheckBox Grid.Column="1" IsChecked="{Binding ConfirmFactoryReset}" Content="Confirm Reset" Margin="12,0"/>
+          <Button Grid.Column="2" Classes="elino-danger" Content="Execute Factory Reset" Command="{Binding ExecuteFactoryResetCommand}"/>
+        </Grid>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

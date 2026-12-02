@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:models="clr-namespace:Elino.Domain.Models;assembly=Elino.Domain"
+             x:Name="ActiveConnRoot"
+             x:Class="Elino.Desktop.Views.ActiveConnectionsView"
+             x:DataType="vm:ActiveConnectionsViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <StackPanel>
+        <TextBlock Classes="section-title" Text="{Binding Loc[Connections.Title]}"/>
+        <TextBlock Text="{Binding StatusNotice}" FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+      </StackPanel>
+      <Button Grid.Column="1" Classes="elino-primary" Content="{Binding Loc[Action.Refresh]}" Command="{Binding RefreshCommand}"/>
+    </Grid>
+
+    <TextBox Grid.Row="1" Text="{Binding FilterText}" PlaceholderText="Filter by host, rule, or process..." Margin="0,0,0,10"/>
+
+    <Border Grid.Row="2" Classes="elino-card" Padding="0">
+      <DataGrid ItemsSource="{Binding Connections}" AutoGenerateColumns="False" IsReadOnly="True">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Destination" Binding="{Binding Destination}" Width="2*"/>
+          <DataGridTextColumn Header="Net" Binding="{Binding Network}" Width="70"/>
+          <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="1.2*"/>
+          <DataGridTextColumn Header="Rule" Binding="{Binding Rule}" Width="*"/>
+          <DataGridTextColumn Header="Outbound" Binding="{Binding OutboundTag}" Width="*"/>
+          <DataGridTextColumn Header="Down" Binding="{Binding DownloadBytes, Converter={StaticResource ByteSize}}" Width="90"/>
+          <DataGridTextColumn Header="Up" Binding="{Binding UploadBytes, Converter={StaticResource ByteSize}}" Width="90"/>
+          <DataGridTemplateColumn Header="Action" Width="90">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="models:ActiveConnectionInfo">
+                <Button Classes="elino-danger" Padding="6,2" Content="Close"
+                        Command="{Binding #ActiveConnRoot.((vm:ActiveConnectionsViewModel)DataContext).CloseConnectionCommand}"
+                        CommandParameter="{Binding}"/>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+  </Grid>
+</UserControl>

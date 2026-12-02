@@ -1,0 +1,56 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:Elino.Desktop.Converters"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             x:Class="Elino.Desktop.App"
+             x:DataType="vm:MainWindowViewModel"
+             RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Elino/Themes/ThemeTokens.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <conv:HexToBrushConverter x:Key="HexToBrush"/>
+      <conv:BytesToBitmapConverter x:Key="BytesToBitmap"/>
+      <conv:UriToWindowIconConverter x:Key="UriToWindowIcon"/>
+      <conv:PageEqualityConverter x:Key="PageEq"/>
+      <conv:BoolToStatusBrushConverter x:Key="BoolStatusBrush"/>
+      <conv:ConnectionStateBrushConverter x:Key="ConnStateBrush"/>
+      <conv:ByteSizeConverter x:Key="ByteSize"/>
+      <conv:StringNotNullOrEmptyConverter x:Key="StrNotEmpty"/>
+      <conv:PathToBitmapConverter x:Key="PathToBitmap"/>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+    <StyleInclude Source="avares://Elino/Themes/ElinoStyles.axaml"/>
+  </Application.Styles>
+
+  <TrayIcon.Icons>
+    <TrayIcons>
+      <TrayIcon Icon="{Binding TrayIconUri, Converter={StaticResource UriToWindowIcon}}"
+                ToolTipText="{Binding TrayToolTip}"
+                Command="{Binding TrayOpenWindowCommand}">
+        <TrayIcon.Menu>
+          <NativeMenu>
+            <NativeMenuItem Header="{Binding Loc[Action.Connect]}" Command="{Binding TrayConnectOrDisconnectCommand}"/>
+            <NativeMenuItem Header="{Binding Loc[Action.Reconnect]}" Command="{Binding TrayReconnectCommand}"/>
+            <NativeMenuItemSeparator/>
+            <NativeMenuItem Header="Mode: System Proxy" Command="{Binding TraySetSystemProxyCommand}"/>
+            <NativeMenuItem Header="Mode: TUN (Admin)" Command="{Binding TraySetTunCommand}"/>
+            <NativeMenuItem Header="Mode: Manual Proxy" Command="{Binding TraySetManualProxyCommand}"/>
+            <NativeMenuItemSeparator/>
+            <NativeMenuItem Header="{Binding Loc[Tray.Open]}" Command="{Binding TrayOpenWindowCommand}"/>
+            <NativeMenuItem Header="{Binding Loc[Tray.Settings]}" Command="{Binding TrayOpenSettingsCommand}"/>
+            <NativeMenuItemSeparator/>
+            <NativeMenuItem Header="{Binding Loc[Tray.Exit]}" Command="{Binding TrayExitCommand}"/>
+          </NativeMenu>
+        </TrayIcon.Menu>
+      </TrayIcon>
+    </TrayIcons>
+  </TrayIcon.Icons>
+
+</Application>

@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             x:Class="Elino.Desktop.Views.BackupRestoreView"
+             x:DataType="vm:BackupRestoreViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12">
+      <TextBlock Classes="section-title" Text="{Binding Loc[Backup.Title]}"/>
+      <TextBlock Text="{Binding StatusMessage}" FontSize="12.5" Foreground="{DynamicResource ElinoAccentBrush}" TextWrapping="Wrap"/>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Backup Scope &amp; Portable Encryption" FontWeight="SemiBold"/>
+          <WrapPanel Orientation="Horizontal">
+            <CheckBox IsChecked="{Binding IncludeServers}" Content="Server Profiles" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding IncludeSubscriptions}" Content="Subscriptions" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding IncludeRouting}" Content="Routing Rules" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding IncludeDns}" Content="DNS Settings" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding IncludeSettings}" Content="General Settings" Margin="0,4,16,4"/>
+            <CheckBox IsChecked="{Binding IncludeThemes}" Content="Themes" Margin="0,4,16,4"/>
+          </WrapPanel>
+          <TextBox Text="{Binding Passphrase}" PasswordChar="•" PlaceholderText="Optional AES-256-GCM passphrase (recommended; portable across PCs)"/>
+          <TextBlock Text="⚠ Sensitive credentials (UUIDs, passwords, private keys) will only be protected in portable backups if you set a passphrase."
+                     FontSize="12" Foreground="{DynamicResource ElinoWarningBrush}" TextWrapping="Wrap"/>
+          <Button Classes="elino-primary" Content="Export Portable Backup..." Click="OnExportBackupClick" HorizontalAlignment="Left"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Restore from Backup" FontWeight="SemiBold"/>
+          <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox Grid.Column="0" Text="{Binding RestorePath}" PlaceholderText="Select .elino-backup file..."/>
+            <Button Grid.Column="1" Classes="elino-ghost" Margin="8,0" Content="{Binding Loc[Action.Browse]}" Click="OnPickRestoreFileClick"/>
+            <Button Grid.Column="2" Classes="elino-secondary" Content="Preview" Command="{Binding LoadPreviewCommand}"/>
+          </Grid>
+          <Border Classes="elino-panel" IsVisible="{Binding Preview, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <StackPanel Spacing="4">
+              <TextBlock Text="{Binding Preview.CreatedAtUtc, StringFormat='Backup Date: {0:O}'}"/>
+              <TextBlock Text="{Binding Preview.ServerCount, StringFormat='Servers: {0}'}"/>
+              <TextBlock Text="{Binding Preview.SubscriptionCount, StringFormat='Subscriptions: {0}'}"/>
+              <TextBlock Text="{Binding Preview.RoutingRuleCount, StringFormat='Routing Rules: {0}'}"/>
+            </StackPanel>
+          </Border>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <CheckBox IsChecked="{Binding ConfirmRestore}" Content="Confirm overwrite/merge restore"/>
+            <Button Classes="elino-danger" Content="Restore Selected Scope" Command="{Binding RestoreCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

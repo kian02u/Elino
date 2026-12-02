@@ -1,0 +1,209 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:domain="clr-namespace:Elino.Domain.Entities;assembly=Elino.Domain"
+             x:Name="ServersRoot"
+             x:Class="Elino.Desktop.Views.ServersView"
+             x:DataType="vm:ServersViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+    <!-- Header & Primary Action Bar -->
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+      <StackPanel>
+        <TextBlock Classes="section-title" Text="{Binding Loc[Servers.Title]}"/>
+        <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource ElinoAccentBrush}"/>
+      </StackPanel>
+      <WrapPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Classes="elino-primary" Margin="4" Content="{Binding Loc[Servers.AddManual]}" Command="{Binding OpenNewServerEditorCommand}"/>
+        <Button Classes="elino-ghost" Margin="4" Content="{Binding Loc[Servers.ImportClipboard]}" Click="OnImportClipboardClick"/>
+        <Button Classes="elino-ghost" Margin="4" Content="{Binding Loc[Servers.ImportFile]}" Click="OnImportFileClick"/>
+        <Button Classes="elino-ghost" Margin="4" Content="{Binding Loc[Servers.ImportQr]}" Click="OnImportQrClick"/>
+        <Button Classes="elino-ghost" Margin="4" Content="{Binding Loc[Servers.RemoveDuplicates]}" Command="{Binding RemoveDuplicatesCommand}"/>
+        <Button Classes="elino-ghost" Margin="4" Content="{Binding Loc[Servers.ExportSelected]}" Click="OnExportSelectedClick"/>
+      </WrapPanel>
+    </Grid>
+
+    <!-- Quick URI Paste Bar -->
+    <Border Grid.Row="1" Classes="elino-panel" Margin="0,0,0,10">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBox Text="{Binding ImportUriInput}" PlaceholderText="Paste vless://, vmess://, trojan://, ss://, hysteria2://, tuic://, socks://, wireguard:// ..."/>
+        <Button Grid.Column="1" Classes="elino-primary" Margin="10,0,0,0" Content="{Binding Loc[Action.Import]}" Command="{Binding ImportFromUriInputCommand}"/>
+      </Grid>
+    </Border>
+
+    <!-- Filter, Groups, Sort & Latency Test Controls -->
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" Margin="0,0,0,10">
+      <TextBox Grid.Column="0" Text="{Binding SearchQuery}" PlaceholderText="{Binding Loc[Servers.SearchHint]}" Margin="0,0,8,0"/>
+      <ComboBox Grid.Column="1" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}" PlaceholderText="All Groups" Width="130" Margin="0,0,8,0">
+        <ComboBox.ItemTemplate><DataTemplate x:DataType="domain:ServerGroup"><TextBlock Text="{Binding Name}"/></DataTemplate></ComboBox.ItemTemplate>
+      </ComboBox>
+      <ToggleButton Grid.Column="2" IsChecked="{Binding FavoritesOnly}" Content="★ Favorites" Margin="0,0,8,0"/>
+      <ComboBox Grid.Column="3" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SortBy}" Width="110" Margin="0,0,8,0"/>
+      <Button Grid.Column="4" Classes="elino-secondary" Content="{Binding Loc[Action.TestTcp]}" Command="{Binding RunTcpTestsCommand}" Margin="0,0,6,0"/>
+      <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6">
+        <Button Classes="elino-ghost" Content="{Binding Loc[Action.TestHttp]}" Command="{Binding RunHttpTestsCommand}"/>
+        <Button Classes="elino-danger" Content="Stop" IsVisible="{Binding IsTesting}" Command="{Binding CancelTestsCommand}"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Server Table -->
+    <Border Grid.Row="3" Classes="elino-card" Padding="0">
+      <DataGrid ItemsSource="{Binding FilteredServers}"
+                SelectedItem="{Binding FocusedServer}"
+                AutoGenerateColumns="False"
+                IsReadOnly="False"
+                GridLinesVisibility="Horizontal"
+                CanUserReorderColumns="True">
+        <DataGrid.Columns>
+          <DataGridCheckBoxColumn Header="✓" Binding="{Binding IsSelected}" Width="44"/>
+          <DataGridTextColumn Header="Name" Binding="{Binding Name}" IsReadOnly="True" Width="2*"/>
+          <DataGridTextColumn Header="Protocol" Binding="{Binding ProtocolSummary}" IsReadOnly="True" Width="1.5*"/>
+          <DataGridTextColumn Header="Endpoint" Binding="{Binding Endpoint}" IsReadOnly="True" Width="1.5*"/>
+          <DataGridTextColumn Header="Latency" Binding="{Binding LatencyDisplay}" IsReadOnly="True" Width="1.2*"/>
+          <DataGridTemplateColumn Header="Actions" Width="270">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate x:DataType="vm:ServerRowViewModel">
+                <StackPanel Orientation="Horizontal" Spacing="4" Margin="4">
+                  <Button Classes="elino-primary" Padding="8,4" Content="Connect"
+                          Command="{Binding #ServersRoot.((vm:ServersViewModel)DataContext).ConnectServerCommand}"
+                          CommandParameter="{Binding}"/>
+                  <Button Classes="elino-ghost" Padding="7,4" Content="★"
+                          Command="{Binding #ServersRoot.((vm:ServersViewModel)DataContext).ToggleFavoriteCommand}"
+                          CommandParameter="{Binding}"/>
+                  <Button Classes="elino-ghost" Padding="7,4" Content="Edit"
+                          Command="{Binding #ServersRoot.((vm:ServersViewModel)DataContext).EditServerCommand}"
+                          CommandParameter="{Binding}"/>
+                  <Button Classes="elino-ghost" Padding="7,4" Content="Copy"
+                          Command="{Binding #ServersRoot.((vm:ServersViewModel)DataContext).DuplicateServerCommand}"
+                          CommandParameter="{Binding}"/>
+                  <Button Classes="elino-ghost" Padding="7,4" Content="QR"
+                          Command="{Binding #ServersRoot.((vm:ServersViewModel)DataContext).GenerateQrForServerCommand}"
+                          CommandParameter="{Binding}"/>
+                </StackPanel>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+
+    <!-- Footer Bulk & Group Bar -->
+    <Grid Grid.Row="4" ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="0,10,0,0">
+      <Button Grid.Column="0" Classes="elino-ghost" Content="{Binding Loc[Servers.SelectAll]}" Command="{Binding SelectAllCommand}" CommandParameter="{x:True}" Margin="0,0,6,0"/>
+      <Button Grid.Column="1" Classes="elino-ghost" Content="Clear" Command="{Binding SelectAllCommand}" CommandParameter="{x:False}" Margin="0,0,6,0"/>
+      <Button Grid.Column="2" Classes="elino-danger" Content="{Binding Loc[Action.Delete]}" Command="{Binding DeleteSelectedCommand}"/>
+      <TextBox Grid.Column="4" Text="{Binding NewGroupName}" PlaceholderText="New group name..." Width="160" Margin="0,0,6,0"/>
+      <Button Grid.Column="5" Classes="elino-ghost" Content="+ Group" Command="{Binding CreateGroupCommand}"/>
+    </Grid>
+
+    <!-- Manual Server Editor Modal Overlay -->
+    <Border Grid.Row="0" Grid.RowSpan="5"
+            Background="#CC080D19"
+            IsVisible="{Binding IsEditorOpen}">
+      <Border Classes="elino-card" Width="560" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <ScrollViewer MaxHeight="620">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Server Configuration Editor" FontSize="17" FontWeight="Bold"/>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Name"/>
+                <TextBox Text="{Binding EditName}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Protocol"/>
+                <ComboBox ItemsSource="{Binding Protocols}" SelectedItem="{Binding EditProtocol}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="2*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Host / IP"/>
+                <TextBox Text="{Binding EditAddress}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Port"/>
+                <NumericUpDown Value="{Binding EditPort}" Minimum="1" Maximum="65535"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="card-label" Text="UUID / Password / Secret"/>
+              <TextBox Text="{Binding EditSecret}"/>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,4,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Transport"/>
+                <ComboBox ItemsSource="{Binding Transports}" SelectedItem="{Binding EditTransport}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="4,0,4,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Security"/>
+                <ComboBox ItemsSource="{Binding Securities}" SelectedItem="{Binding EditSecurity}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Margin="4,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Preferred Core"/>
+                <ComboBox ItemsSource="{Binding Cores}" SelectedItem="{Binding EditPreferredCore}" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="SNI"/>
+                <TextBox Text="{Binding EditSni}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="uTLS Fingerprint"/>
+                <TextBox Text="{Binding EditFingerprint}"/>
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Host Header"/>
+                <TextBox Text="{Binding EditHost}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Path / ServiceName"/>
+                <TextBox Text="{Binding EditPath}"/>
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="Flow (e.g. xtls-rprx-vision)"/>
+                <TextBox Text="{Binding EditFlow}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="SS Method"/>
+                <TextBox Text="{Binding EditMethod}"/>
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,*">
+              <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="REALITY Public Key (pbk)"/>
+                <TextBox Text="{Binding EditRealityPbk}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
+                <TextBlock Classes="card-label" Text="REALITY Short ID (sid)"/>
+                <TextBox Text="{Binding EditRealitySid}"/>
+              </StackPanel>
+            </Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
+              <Button Classes="elino-ghost" Content="{Binding Loc[Action.Cancel]}" Command="{Binding CancelEditorCommand}"/>
+              <Button Classes="elino-primary" Content="{Binding Loc[Action.Save]}" Command="{Binding SaveServerEditorCommand}"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Border>
+
+    <!-- QR Preview Overlay -->
+    <Border Grid.Row="0" Grid.RowSpan="5"
+            Background="#CC080D19"
+            IsVisible="{Binding QrPreviewBytes, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Border Classes="elino-card" Width="340" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Spacing="12" HorizontalAlignment="Center">
+          <TextBlock Text="{Binding QrPreviewTitle}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+          <Border Background="#FFFFFF" Padding="10" CornerRadius="10">
+            <Image Source="{Binding QrPreviewBytes, Converter={StaticResource BytesToBitmap}}" Width="240" Height="240"/>
+          </Border>
+          <Button Classes="elino-primary" Content="{Binding Loc[Action.Close]}" Command="{Binding CloseQrPreviewCommand}" HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

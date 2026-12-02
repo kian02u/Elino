@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             x:Class="Elino.Desktop.Views.AboutView"
+             x:DataType="vm:AboutViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="14">
+      <Border Classes="elino-card">
+        <Grid ColumnDefinitions="Auto,*">
+          <Svg Grid.Column="0" Path="avares://Elino/Assets/elino-logo.svg" Width="76" Height="76" Margin="0,0,18,0"/>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+            <TextBlock Text="ELINO" FontSize="26" FontWeight="Bold" LetterSpacing="4"/>
+            <TextBlock Text="{Binding Loc[App.Tagline]}" Foreground="{DynamicResource ElinoAccentBrush}" FontSize="14"/>
+            <TextBlock Text="{Binding AppVersion, StringFormat='Version {0} (Windows x64 / .NET 10 LTS)'}" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Application Updates (Integrity-Verified)" FontWeight="SemiBold"/>
+          <Grid ColumnDefinitions="160,Auto,Auto">
+            <ComboBox Grid.Column="0" ItemsSource="{Binding Channels}" SelectedItem="{Binding SelectedChannel}"/>
+            <Button Grid.Column="1" Classes="elino-primary" Margin="10,0" Content="Check for Updates" Command="{Binding CheckForUpdatesCommand}"/>
+            <Button Grid.Column="2" Classes="elino-secondary" Content="Download &amp; Verify Update" IsVisible="{Binding AvailableUpdate, Converter={StaticResource ObjectConverters.IsNotNull}}" Command="{Binding DownloadUpdateCommand}"/>
+          </Grid>
+          <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource ElinoAccentBrush}" TextWrapping="Wrap"/>
+          <ProgressBar Value="{Binding DownloadProgress}" Maximum="100" Height="5" Foreground="{DynamicResource ElinoAccentBrush}"/>
+          <TextBlock Text="{Binding AvailableUpdate.ReleaseNotes}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="elino-card">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Open Source Architecture &amp; Licensing" FontWeight="SemiBold"/>
+          <TextBlock Text="• Elino Desktop Application: MIT License" TextWrapping="Wrap"/>
+          <TextBlock Text="• Xray-core (XTLS/Xray-core): Mozilla Public License 2.0 (MPL-2.0)" TextWrapping="Wrap"/>
+          <TextBlock Text="• sing-box (SagerNet/sing-box): GNU General Public License v3.0 or later (GPL-3.0-or-later)" TextWrapping="Wrap"/>
+          <TextBlock Text="• Avalonia UI, CommunityToolkit.Mvvm, SQLite, Serilog, QRCoder, ZXing.Net, YamlDotNet, Vazirmatn" TextWrapping="Wrap" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+          <TextBlock Text="Zero telemetry is collected by default. See LICENSE and THIRD-PARTY-NOTICES.md for full terms and upstream source links." FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

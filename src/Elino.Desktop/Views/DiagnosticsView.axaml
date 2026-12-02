@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+             xmlns:models="clr-namespace:Elino.Domain.Models;assembly=Elino.Domain"
+             x:Class="Elino.Desktop.Views.DiagnosticsView"
+             x:DataType="vm:DiagnosticsViewModel">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <StackPanel>
+        <TextBlock Classes="section-title" Text="{Binding Loc[Diagnostics.Title]}"/>
+        <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource ElinoAccentBrush}"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+        <Button Classes="elino-primary" Content="Run Diagnostics" Command="{Binding RunCommand}"/>
+        <Button Classes="elino-ghost" Content="Restore System Proxy" Command="{Binding RestoreSystemProxyCommand}"/>
+        <Button Classes="elino-danger" Content="Emergency Reset Kill Switch" Command="{Binding ResetKillSwitchCommand}"/>
+        <Button Classes="elino-secondary" Content="Export Sanitized Report" Click="OnExportReportClick"/>
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Grid.Row="1" Text="Exported reports automatically strip all UUIDs, passwords, private keys, tokens, and subscription secrets."
+               FontSize="12" Foreground="{DynamicResource ElinoTextSecondaryBrush}" Margin="0,0,0,10"/>
+
+    <ScrollViewer Grid.Row="2">
+      <ItemsControl ItemsSource="{Binding Checks}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:DiagnosticCheckResult">
+            <Border Classes="elino-card" Margin="0,0,0,8">
+              <Grid ColumnDefinitions="Auto,*">
+                <Ellipse Grid.Column="0" Width="12" Height="12" Fill="{Binding Passed, Converter={StaticResource BoolStatusBrush}}" VerticalAlignment="Top" Margin="0,4,12,0"/>
+                <StackPanel Grid.Column="1" Spacing="2">
+                  <TextBlock Text="{Binding CheckName}" FontWeight="Bold"/>
+                  <TextBlock Text="{Binding Summary}"/>
+                  <TextBlock Text="{Binding Details}" FontSize="11.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}" IsVisible="{Binding Details, Converter={StaticResource StrNotEmpty}}"/>
+                  <TextBlock Text="{Binding Remediation, StringFormat='Fix: {0}'}" FontSize="11.5" Foreground="{DynamicResource ElinoWarningBrush}" IsVisible="{Binding Remediation, Converter={StaticResource StrNotEmpty}}"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

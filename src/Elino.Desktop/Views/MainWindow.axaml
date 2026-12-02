@@ -1,0 +1,158 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Elino.Desktop.ViewModels"
+        xmlns:views="clr-namespace:Elino.Desktop.Views"
+        x:Class="Elino.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Elino — Connect Beyond Limits."
+        Icon="avares://Elino/Assets/elino.ico"
+        Width="1240" Height="800"
+        MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource ElinoMainBgBrush}"
+        Foreground="{DynamicResource ElinoTextPrimaryBrush}"
+        FlowDirection="{Binding Loc.FlowDirection}"
+        FontFamily="{Binding Loc.PreferredFontFamily}">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:DashboardViewModel"><views:DashboardView/></DataTemplate>
+    <DataTemplate DataType="vm:ServersViewModel"><views:ServersView/></DataTemplate>
+    <DataTemplate DataType="vm:SubscriptionsViewModel"><views:SubscriptionsView/></DataTemplate>
+    <DataTemplate DataType="vm:RoutingViewModel"><views:RoutingView/></DataTemplate>
+    <DataTemplate DataType="vm:TrafficMonitorViewModel"><views:TrafficMonitorView/></DataTemplate>
+    <DataTemplate DataType="vm:ActiveConnectionsViewModel"><views:ActiveConnectionsView/></DataTemplate>
+    <DataTemplate DataType="vm:DnsSettingsViewModel"><views:DnsSettingsView/></DataTemplate>
+    <DataTemplate DataType="vm:LogsViewModel"><views:LogsView/></DataTemplate>
+    <DataTemplate DataType="vm:PersonalizationViewModel"><views:PersonalizationView/></DataTemplate>
+    <DataTemplate DataType="vm:GeneralSettingsViewModel"><views:GeneralSettingsView/></DataTemplate>
+    <DataTemplate DataType="vm:CoreManagementViewModel"><views:CoreManagementView/></DataTemplate>
+    <DataTemplate DataType="vm:BackupRestoreViewModel"><views:BackupRestoreView/></DataTemplate>
+    <DataTemplate DataType="vm:DiagnosticsViewModel"><views:DiagnosticsView/></DataTemplate>
+    <DataTemplate DataType="vm:AboutViewModel"><views:AboutView/></DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid>
+    <!-- Optional Custom Background Image -->
+    <Image Source="{Binding BackgroundImagePath, Converter={StaticResource PathToBitmap}}"
+           Opacity="{Binding BackgroundImageOpacity}"
+           Stretch="UniformToFill"
+           IsVisible="{Binding BackgroundImagePath, Converter={StaticResource StrNotEmpty}}"
+           IsHitTestVisible="False"/>
+
+    <Grid ColumnDefinitions="Auto,*">
+      <!-- Left Navigation Rail -->
+      <Border Grid.Column="0"
+              Background="{DynamicResource ElinoSecondaryBgBrush}"
+              BorderBrush="{DynamicResource ElinoBorderBrush}"
+              BorderThickness="0,0,1,0"
+              Width="228"
+              Padding="12,16">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <!-- Brand Header -->
+          <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="4,0,4,16">
+            <Svg Grid.Column="0" Path="avares://Elino/Assets/elino-logo.svg" Width="36" Height="36"/>
+            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" IsVisible="{Binding !IsCompactSidebar}">
+              <TextBlock Text="{Binding Loc[App.Name]}" FontSize="17" FontWeight="Bold" LetterSpacing="2"/>
+              <TextBlock Text="v1.0.0" FontSize="10.5" Foreground="{DynamicResource ElinoTextSecondaryBrush}"/>
+            </StackPanel>
+            <Button Grid.Column="2" Classes="elino-ghost" Padding="6" Command="{Binding ToggleSidebarCommand}" ToolTip.Tip="Toggle sidebar">
+              <TextBlock Text="⇄" FontSize="12"/>
+            </Button>
+          </Grid>
+
+          <!-- 14 Functional Pages -->
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="3">
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.Dashboard}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.Dashboard}">
+                <TextBlock Text="{Binding Loc[Nav.Dashboard]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.Servers}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.Servers}">
+                <TextBlock Text="{Binding Loc[Nav.Servers]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.Subscriptions}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.Subscriptions}">
+                <TextBlock Text="{Binding Loc[Nav.Subscriptions]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.Routing}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.Routing}">
+                <TextBlock Text="{Binding Loc[Nav.Routing]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.TrafficMonitor}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.TrafficMonitor}">
+                <TextBlock Text="{Binding Loc[Nav.Traffic]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.ActiveConnections}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.ActiveConnections}">
+                <TextBlock Text="{Binding Loc[Nav.Connections]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.DnsSettings}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.DnsSettings}">
+                <TextBlock Text="{Binding Loc[Nav.Dns]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.Logs}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.Logs}">
+                <TextBlock Text="{Binding Loc[Nav.Logs]}"/>
+              </Button>
+
+              <Separator Background="{DynamicResource ElinoBorderBrush}" Height="1" Margin="6,6"/>
+
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.Personalization}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.Personalization}">
+                <TextBlock Text="{Binding Loc[Nav.Personalization]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.GeneralSettings}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.GeneralSettings}">
+                <TextBlock Text="{Binding Loc[Nav.General]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.CoreManagement}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.CoreManagement}">
+                <TextBlock Text="{Binding Loc[Nav.Cores]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.BackupRestore}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.BackupRestore}">
+                <TextBlock Text="{Binding Loc[Nav.Backup]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.Diagnostics}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.Diagnostics}">
+                <TextBlock Text="{Binding Loc[Nav.Diagnostics]}"/>
+              </Button>
+              <Button Classes="nav-btn" Classes.active="{Binding ActivePage, Converter={StaticResource PageEq}, ConverterParameter={x:Static vm:PageKey.About}}"
+                      Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:PageKey.About}">
+                <TextBlock Text="{Binding Loc[Nav.About]}"/>
+              </Button>
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- Live Status Pill -->
+          <Border Grid.Row="2" Classes="elino-panel" Padding="10" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Ellipse Width="10" Height="10" Fill="{Binding ConnectionState, Converter={StaticResource ConnStateBrush}}"/>
+              <TextBlock Text="{Binding ConnectionState}" FontSize="12.5" FontWeight="SemiBold"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+
+      <!-- Main Content Surface -->
+      <Grid Grid.Column="1" RowDefinitions="Auto,*">
+        <!-- Alert Banner -->
+        <Border Grid.Row="0"
+                IsVisible="{Binding BannerMessage, Converter={StaticResource StrNotEmpty}}"
+                Background="#2AEF4444"
+                BorderBrush="{DynamicResource ElinoErrorBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="16,10">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="{Binding BannerMessage}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Classes="elino-ghost" Padding="8,4" Content="✕" Command="{Binding DismissBannerCommand}"/>
+          </Grid>
+        </Border>
+
+        <!-- Active Page Content -->
+        <ContentControl Grid.Row="1" Content="{Binding CurrentPageViewModel}" Margin="22"/>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

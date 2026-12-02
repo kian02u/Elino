@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Elino.Desktop</RootNamespace>
+    <AssemblyName>Elino</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\elino.ico</ApplicationIcon>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <EmbeddedResource Include="Localization\Strings.en.json">
+      <WithCulture>false</WithCulture>
+      <LogicalName>Elino.Desktop.Localization.Strings.en.json</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.fa.json">
+      <WithCulture>false</WithCulture>
+      <LogicalName>Elino.Desktop.Localization.Strings.fa.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(BundledCoresZip)' != '' and Exists('$(BundledCoresZip)')">
+    <EmbeddedResource Include="$(BundledCoresZip)">
+      <WithCulture>false</WithCulture>
+      <LogicalName>Elino.BundledCores.zip</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Elino.Domain\Elino.Domain.csproj" />
+    <ProjectReference Include="..\Elino.Application\Elino.Application.csproj" />
+    <ProjectReference Include="..\Elino.Cores\Elino.Cores.csproj" />
+    <ProjectReference Include="..\Elino.Infrastructure\Elino.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" />
+    <PackageReference Include="Svg.Controls.Skia.Avalonia" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+</Project>

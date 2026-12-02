@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="tcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5B0"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#080D19" stroke="#00E5B0" stroke-width="2.5"/>
+  <path d="M19 22 C19 17 22 14 27 14 L43 14 C46 14 48 16 48 18.5 C48 21 46 23 43 23 L28 23 C26 23 25 24 25 26 L25 28 L39 28 C41.5 28 43 29.8 43 32 C43 34.2 41.5 36 39 36 L25 36 L25 38 C25 40 26 41 28 41 L43 41 C46 41 48 43 48 45.5 C48 48 46 50 43 50 L27 50 C22 50 19 47 19 42 Z"
+        fill="url(#tcGrad)"/>
+  <circle cx="48" cy="48" r="8" fill="#080D19"/>
+  <circle cx="48" cy="48" r="5" fill="#22C55E"/>
+</svg>

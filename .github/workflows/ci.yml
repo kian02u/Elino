@@ -1,0 +1,21 @@
+name: Elino CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 10 LTS
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore Elino.sln
+      - name: Build & Test
+        run: powershell -ExecutionPolicy Bypass -File scripts/build.ps1 -Configuration Release
